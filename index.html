@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automate Home - Design with AI</title>
+  <meta name="description" content="Simple way to control your ESP8226, ESP32, RP2040, RaspberryPi or Arduino with Amazon Alexa, Google Home, SmartThings, Homebridge and Node-RED.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Icons (FontAwesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <i class="fa-solid fa-house-signal"></i>
+        Automate Home
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#">Platform</a>
+        <a href="#">Integrations</a>
+        <a href="#">Commercial</a>
+        <a href="#">Developers</a>
+        <a href="#">Pricing</a>
+      </nav>
+      
+      <div class="nav-actions">
+        <a href="#" class="login">Log In</a>
+        <button class="btn btn-primary">Get Started</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-code">
+const automate = require('automate-home');
+const device = automate.init('ESP32_001');
+
+device.on('connect', () => {
+  console.log('Device connected successfully!');
+});
+
+device.on('message', (payload) => {
+  if(payload.action === 'turn_on') {
+    gpio.write(1, HIGH);
+  }
+});
+    </div>
+    <div class="hero-content container">
+      <h1>Automate your home</h1>
+      <p>Simple way to control your ESP8226, ESP32, RP2040, RaspberryPi or Arduino with Amazon Alexa, Google Home, SmartThings, Homebridge and Node-RED.</p>
+      
+      <div class="hero-actions">
+        <button class="btn btn-primary">Sign up!</button>
+        <button class="btn btn-outline">Quickstart</button>
+        <button class="btn btn-light">Login</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Get Started Section -->
+  <section class="getting-started">
+    <div class="container">
+      <h2 class="section-title">How to Get Started</h2>
+      
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="card step-card">
+          <div class="step-number">1</div>
+          <h3>Create Your Automate Home Account</h3>
+          <p>Sign up for your very own Automate Home account. It is easy and free to start your IoT journey.</p>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="card step-card">
+          <div class="step-number">2</div>
+          <h3>Add Smart Home Devices</h3>
+          <p>Download example code from our library and start making. Support for all major hardware.</p>
+          <div class="tags-row">
+            <span class="tag">ESP32</span>
+            <span class="tag">ESP8266</span>
+            <span class="tag">NodeJS</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="card step-card">
+          <div class="step-number">3</div>
+          <h3>Control Your Home</h3>
+          <p>Use our App, Voice Assistants, or build your own custom interface using our robust APIs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seamless Integrations -->
+  <section class="integrations">
+    <div class="container">
+      <h2 class="section-title">Seamless Integrations</h2>
+      
+      <div class="integrations-layout">
+        <!-- Left: Voice Assistants -->
+        <div class="card voice-card">
+          <div class="voice-icon">
+            <i class="fa-solid fa-head-side-voice"></i>
+          </div>
+          <h3 style="font-size: 1.5rem; margin-bottom: 16px; color: var(--dark-neutral);">Voice Assistants</h3>
+          <p style="color: var(--text-slate);">Automate Home provides seamless integration with major voice assistants like Amazon Alexa and Google Home out of the box. Easily control all your connected devices globally with multi-lingual voice command support.</p>
+        </div>
+        
+        <!-- Right: Integrations Grid -->
+        <div class="supported-grid">
+          <div class="integration-item">
+            <i class="fa-brands fa-android"></i>
+            <span>Android App</span>
+          </div>
+          <div class="integration-item">
+            <i class="fa-brands fa-apple"></i>
+            <span>iOS/iPad App</span>
+          </div>
+          <div class="integration-item">
+            <i class="fa-solid fa-house-laptop"></i>
+            <span>Home Assist</span>
+          </div>
+          <div class="integration-item">
+            <i class="fa-solid fa-bolt"></i>
+            <span>IFTTT</span>
+          </div>
+          <div class="integration-item">
+            <i class="fa-brands fa-node-js"></i>
+            <span>Node-RED</span>
+          </div>
+          <div class="integration-item">
+            <i class="fa-solid fa-code"></i>
+            <span>REST API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supported Device Types -->
+  <section class="devices">
+    <div class="container">
+      <h2 class="section-title">Supported Device Types</h2>
+      
+      <div class="devices-grid">
+        <div class="device-card"><i class="fa-solid fa-toggle-on"></i><span>Smart Switch</span></div>
+        <div class="device-card"><i class="fa-solid fa-lightbulb"></i><span>Smart Light Bulb</span></div>
+        <div class="device-card"><i class="fa-solid fa-temperature-half"></i><span>Thermostat</span></div>
+        <div class="device-card"><i class="fa-solid fa-tv"></i><span>Smart TV</span></div>
+        <div class="device-card"><i class="fa-solid fa-snowflake"></i><span>Window AC Unit</span></div>
+        <div class="device-card"><i class="fa-solid fa-lock"></i><span>Smart Lock</span></div>
+        <div class="device-card"><i class="fa-solid fa-speaker-deck"></i><span>Smart Speaker</span></div>
+        <div class="device-card"><i class="fa-solid fa-satellite-dish"></i><span>Temp/Humidity</span></div>
+        <div class="device-card"><i class="fa-solid fa-arrows-left-right-to-line"></i><span>Contact Sensor</span></div>
+        <div class="device-card"><i class="fa-solid fa-bell"></i><span>Doorbell</span></div>
+        <div class="device-card"><i class="fa-solid fa-person-walking"></i><span>Motion Sensor</span></div>
+        <div class="device-card"><i class="fa-solid fa-fan"></i><span>Smart Fan</span></div>
+        <div class="device-card"><i class="fa-solid fa-blinds"></i><span>Blinds</span></div>
+        <div class="device-card"><i class="fa-solid fa-car-side"></i><span>Garage Door</span></div>
+        <div class="device-card"><i class="fa-solid fa-bolt-lightning"></i><span>Energy Sensor</span></div>
+        <div class="device-card"><i class="fa-solid fa-video"></i><span>Camera (RTSP)</span></div>
+        <div class="device-card"><i class="fa-solid fa-wind"></i><span>Air Quality</span></div>
+        <div class="device-card"><i class="fa-solid fa-droplet"></i><span>Water Sensor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YAKA IDE Section -->
+  <section class="yaka">
+    <div class="container yaka-layout">
+      <!-- Left Info -->
+      <div>
+        <span class="yaka-badge">YAKA</span>
+        <h2 class="section-title">AI-Powered IDE</h2>
+        <p>Just describe your idea, and our AI-powered IDE will automatically generate the code, compile it, fix any errors, and deliver complete, ready-to-run code—then seamlessly flash it directly to your ESP8266 or ESP32.</p>
+        
+        <div class="action-bubble">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          Generating production-ready code in seconds...
+        </div>
+      </div>
+      
+      <!-- Right IDE Mockup -->
+      <div class="ide-mockup">
+        <div class="ide-header">
+          <div class="mac-btns">
+            <div class="mac-btn close"></div>
+            <div class="mac-btn minimize"></div>
+            <div class="mac-btn maximize"></div>
+          </div>
+          <div class="ide-tab">YAKA-IDE-v1.0.cpp</div>
+        </div>
+        <div class="ide-body">
+<span class="code-keyword">#include</span> <span class="code-string">&lt;AutomateHome.h&gt;</span>
+<span class="code-keyword">#include</span> <span class="code-string">&lt;WiFi.h&gt;</span>
+
+<span class="code-keyword">void</span> <span class="code-method">setup</span>() {
+  <span class="code-class">AutomateHome</span>.<span class="code-method">begin</span>(<span class="code-string">"Device_001"</span>);
+  
+  <span class="code-class">AutomateHome</span>.<span class="code-method">onPowerState</span>([](<span class="code-keyword">bool</span> <span class="code-param">state</span>) {
+    <span class="code-method">digitalWrite</span>(<span class="code-param">LED_PIN</span>, state);
+  });
+}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container features-grid">
+      <!-- Automations -->
+      <div class="card">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Visual Automations</h3>
+        <p style="color: var(--text-slate);">Drag-and-drop your way to a smarter home. No code required to build complex workflows.</p>
+        <div class="feature-visual">
+          <div class="drop-zone">
+            Drop Action Here
+          </div>
+        </div>
+      </div>
+      
+      <!-- Firmware OTA -->
+      <div class="card">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Firmware OTA</h3>
+        <p style="color: var(--text-slate);">Deploy firmware updates and security fixes remotely over the air seamlessly.</p>
+        <div class="feature-visual">
+          <div class="progress-container">
+            <div class="progress-text">
+              <span>Update in progress...</span>
+              <span>75%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision AI Section -->
+  <section class="vision-ai">
+    <div class="container vision-layout">
+      <!-- Left iPhone Mockup -->
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        
+        <div class="notification-card">
+          <div class="notif-header">
+            <i class="fa-solid fa-camera"></i>
+            Sinric Pro
+          </div>
+          <div style="font-weight: 700; margin-bottom: 4px;">[ESP32 Camera] Delivery Person</div>
+          <div class="notif-body">A delivery person is leaving a package on the porch of a house.</div>
+          <div class="notif-img">
+            <i class="fa-solid fa-truck-fast fa-2x"></i>
+          </div>
+          <div class="notif-actions">
+            <div class="notif-btn">Manage</div>
+            <div class="notif-btn">Clear all</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Features -->
+      <div>
+        <h2 class="section-title" style="text-align: left;">Vision AI for ESP32 Cameras</h2>
+        
+        <div class="vision-features">
+          <div class="vision-feature">
+            <div class="vision-icon"><i class="fa-regular fa-bell"></i></div>
+            <div>
+              <h4>Instant Snapshots</h4>
+              <p>Receive immediate alerts with image snapshots directly on your device when specific events occur.</p>
+            </div>
+          </div>
+          
+          <div class="vision-feature">
+            <div class="vision-icon"><i class="fa-regular fa-eye"></i></div>
+            <div>
+              <h4>Llama Vision Detection</h4>
+              <p>Harness the power of localized AI models to detect people, packages, or vehicles without cloud latency.</p>
+            </div>
+          </div>
+          
+          <div class="vision-feature">
+            <div class="vision-icon"><i class="fa-solid fa-microchip"></i></div>
+            <div>
+              <h4>Intelligent Automation</h4>
+              <p>Trigger routines and security responses based on visual confirmation from your local camera feed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial Section -->
+  <section class="commercial">
+    <div class="container">
+      <h2 class="section-title">Commercial Use</h2>
+      
+      <div class="commercial-grid">
+        <div class="card">
+          <h3 style="font-size: 1.5rem; margin-bottom: 16px;">White-Label Solution</h3>
+          <p style="color: var(--text-slate);">Launch your own branded smart home platform powered by our infrastructure. Perfect for hardware manufacturers.</p>
+          <div class="price">Starting at $2,600</div>
+          <button class="btn btn-primary">Contact Sales</button>
+        </div>
+        
+        <div class="card">
+          <span class="preview-badge">Preview Available</span>
+          <h3 style="font-size: 1.5rem; margin-bottom: 16px;">Business Accounts</h3>
+          <p style="color: var(--text-slate);">Provision, deploy, and monitor thousands of devices at scale. Built for installers and enterprise fleets.</p>
+          <div style="height: 64px;"></div> <!-- Spacer -->
+          <button class="btn btn-light">Visit Business Platform</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us -->
+  <section class="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      
+      <div class="contact-form">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" class="form-control" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea class="form-control" placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button class="btn btn-primary">Send Message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            What is Automate Home?
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            Is Automate Home free to use?
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            What hardware is compatible?
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container cta-content">
+      <h2>Ready to get started? Sign up now!</h2>
+      <button class="btn btn-white">Get Started Free</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <i class="fa-solid fa-house-signal"></i>
+            Automate Home
+          </div>
+          <p class="footer-desc">Precision engineered for smart living. Build robust IoT ecosystems with ease.</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-solid fa-globe"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-brands fa-discord"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">SDKs & Libraries</a></li>
+            <li><a href="#">API Guide</a></li>
+            <li><a href="#">Tutorials</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Fair Use Policy</a></li>
+            <li><a href="#">Data Protection</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Support</a></li>
+            <li><a href="#">Status Page</a></li>
+            <li><a href="#">Discord Community</a></li>
+            <li style="color: var(--text-slate); font-size: 0.9rem; margin-top: 16px;">Nonthaburi, Thailand</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        &copy; 2024 Automate Home. All rights reserved. Precision engineered for smart living.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
